@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/000000000000000000000000"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 404", () => pm.response.to.have.status(404));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Request not found"));
+    language: text/javascript
+order: 35000

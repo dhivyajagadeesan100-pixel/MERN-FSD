@@ -1,0 +1,20 @@
+$kind: http-request
+name: Login as USER A
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "arun@example.com",
+      "password": "Secure@123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Login successful"));
+    language: text/javascript
+order: 24000

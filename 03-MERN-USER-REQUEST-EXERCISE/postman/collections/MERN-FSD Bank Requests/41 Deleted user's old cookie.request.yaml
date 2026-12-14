@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+headers:
+  Cookie: token={{tokenA}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 401", () => pm.response.to.have.status(401));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("User no longer exists"));
+    language: text/javascript
+order: 77000

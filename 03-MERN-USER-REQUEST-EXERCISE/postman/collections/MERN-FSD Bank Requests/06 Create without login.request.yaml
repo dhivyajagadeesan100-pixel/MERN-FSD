@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "loanType": "HOME",
+      "amount": 2500000,
+      "tenureMonths": 240,
+      "purpose": "Purchase of a 2 BHK apartment in Chennai"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 401", () => pm.response.to.have.status(401));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Not authorized, please login"));
+    language: text/javascript
+order: 9000

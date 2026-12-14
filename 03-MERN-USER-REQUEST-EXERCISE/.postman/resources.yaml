@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: e3c1f891-12f9-4da5-8153-b2e65e5814c2
+
+cloudResources:
+  collections:
+    ../postman/collections/MERN-FSD Bank Requests: fbf55dcb-fe69-4191-aca4-e4cb073d144d
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

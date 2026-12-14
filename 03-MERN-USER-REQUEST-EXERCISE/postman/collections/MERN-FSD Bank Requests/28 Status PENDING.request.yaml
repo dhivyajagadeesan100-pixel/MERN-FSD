@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/{{req2}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "PENDING"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 400", () => pm.response.to.have.status(400));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Status must be APPROVED or REJECTED"));
+    language: text/javascript
+order: 52000

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/{{req1}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "amount": 30000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 403", () => pm.response.to.have.status(403));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Access denied: only the owner can edit or cancel this request"));
+    language: text/javascript
+order: 44000
