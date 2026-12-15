@@ -1,0 +1,11 @@
+$kind: http-request
+name: "35 One user: malformed"
+url: "{{baseUrl}}/api/users/123"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 400", () => pm.response.to.have.status(400));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Invalid user id"));
+    language: text/javascript
+order: 66000

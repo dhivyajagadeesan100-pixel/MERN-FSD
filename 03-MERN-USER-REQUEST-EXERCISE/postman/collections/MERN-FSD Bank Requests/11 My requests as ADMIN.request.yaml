@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/my"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 403", () => pm.response.to.have.status(403));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Access denied: USER role required"));
+    language: text/javascript
+order: 23000

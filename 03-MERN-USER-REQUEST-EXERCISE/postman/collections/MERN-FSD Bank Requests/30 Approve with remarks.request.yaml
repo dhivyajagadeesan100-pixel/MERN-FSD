@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/{{req2}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "APPROVED",
+      "remarks": "Documents verified"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Request approved successfully"));
+      pm.test("reviewer and date", () => { pm.expect(pm.response.json().data.reviewedBy).to.eql(pm.collectionVariables.get("adminId")); pm.expect(pm.response.json().data.reviewedAt).to.be.a("string"); });
+    language: text/javascript
+order: 54000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/{{req1}}/cancel"
+method: PATCH
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 409", () => pm.response.to.have.status(409));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Request is already CANCELLED and cannot be changed"));
+    language: text/javascript
+order: 48000

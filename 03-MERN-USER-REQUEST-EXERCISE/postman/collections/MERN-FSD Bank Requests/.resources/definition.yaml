@@ -1,0 +1,13 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://localhost:5000
+  adminEmail: admin@example.com
+  adminPassword: Admin@12345
+  adminId: ""
+  userAId: ""
+  userBId: ""
+  tokenA: ""
+  req1: ""
+  req2: ""
+  req3: ""

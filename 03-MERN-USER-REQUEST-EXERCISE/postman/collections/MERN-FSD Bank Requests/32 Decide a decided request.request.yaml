@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests/{{req2}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "REJECTED",
+      "remarks": "x"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 409", () => pm.response.to.have.status(409));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Request is already APPROVED and cannot be changed"));
+    language: text/javascript
+order: 56000

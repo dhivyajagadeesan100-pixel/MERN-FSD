@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/{{adminId}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 403", () => pm.response.to.have.status(403));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("ADMIN account cannot be deleted"));
+    language: text/javascript
+order: 75000

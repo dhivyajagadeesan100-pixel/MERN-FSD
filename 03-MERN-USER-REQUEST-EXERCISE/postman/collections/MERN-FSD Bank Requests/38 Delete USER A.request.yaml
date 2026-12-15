@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/{{userAId}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 200", () => pm.response.to.have.status(200));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("User and their requests deleted successfully"));
+      pm.test("deletedRequests 3", () => { pm.expect(pm.response.json().deletedRequests).to.eql(3); });
+    language: text/javascript
+order: 73000

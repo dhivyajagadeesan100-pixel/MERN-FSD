@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "loanType": "HOME",
+      "amount": 2500000,
+      "tenureMonths": 240,
+      "purpose": "Purchase of a 2 BHK apartment in Chennai"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status 201", () => pm.response.to.have.status(201));
+      pm.test("message", () => pm.expect(pm.response.json().message).to.eql("Request created successfully"));
+      pm.test("PENDING, owned by A", () => { pm.expect(pm.response.json().data.status).to.eql("PENDING"); pm.expect(pm.response.json().data.user).to.eql(pm.collectionVariables.get("userAId")); });
+      pm.collectionVariables.set("req1", pm.response.json().data._id);
+    language: text/javascript
+order: 6000
