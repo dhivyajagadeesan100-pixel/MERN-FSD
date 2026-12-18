@@ -1,0 +1,25 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2937; }
+main { max-width: 520px; margin: 32px auto; padding: 24px; background: #fff; border-radius: 8px; box-shadow: 0 1px 4px #0001; }
+main.wide { max-width: 960px; }
+label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-weight: 600; }
+input, select, textarea { font: inherit; font-weight: 400; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; }
+button { font: inherit; padding: 8px 14px; border: 0; border-radius: 4px; background: #1d4ed8; color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: default; }
+.actions, .toolbar, .confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar { justify-content: space-between; }
+.error, .field-error { color: #b91c1c; }
+.field-error { font-weight: 400; font-size: 0.9em; }
+.success { color: #15803d; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f1f5f9; }
+dt { font-weight: 600; }
+dd { margin: 0 0 10px; overflow-wrap: anywhere; }
+.badge { font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: #fff; vertical-align: middle; }
+.badge-draft { background: #2563eb; }
+.badge-pending { background: #b45309; }
+.badge-approved { background: #15803d; }
+.badge-rejected { background: #b91c1c; }
+.badge-cancelled { background: #6b7280; }
