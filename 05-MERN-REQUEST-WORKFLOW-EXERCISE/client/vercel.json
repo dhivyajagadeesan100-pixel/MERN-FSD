@@ -1,1 +1,12 @@
-{"rewrites":[{"source":"/api/:path*","destination":"https://onrender.com*"},{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://https://onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
