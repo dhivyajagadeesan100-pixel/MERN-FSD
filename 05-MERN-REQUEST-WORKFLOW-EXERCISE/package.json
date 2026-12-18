@@ -1,0 +1,17 @@
+{
+  "name": "05-mern-request-workflow-exercise",
+  "version": "1.0.0",
+  "description": "React (Vercel) + Express (Render) + MongoDB Atlas.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "npm start --prefix server",
+    "client": "npm run dev --prefix client",
+    "install:all": "npm install --prefix server && npm install --prefix client"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": "true"
+}
